@@ -15,6 +15,14 @@ local here = (arg and arg[0] or ""):match("^(.*[/\\])") or "./"
 local plugin = here .. "../bookorbit.koplugin/"
 package.path = plugin .. "?.lua;" .. package.path
 
+-- The 1.7.0 plugin interface has no catalogs of its own.
+local languages_file = io.open(plugin .. "l10n/languages.lua", "rb")
+if not languages_file then
+    print("The plugin ships no translations: nothing to check.")
+    os.exit(0)
+end
+languages_file:close()
+
 local Po = require("bookorbit_po")
 local LANGUAGES = dofile(plugin .. "l10n/languages.lua")
 
